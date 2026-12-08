@@ -38,9 +38,13 @@ const rows = computed(() => {
           :font-size="plot.layout.width / 43" text-anchor="middle" dominant-baseline="central">{{ block.label }}</text>
       </g>
       <template v-for="(path, index) in plot.layout.paths" :key="'path-' + index">
-        <polygon v-if="path.filled" :points="path.points.map(point => point.join(',')).join(' ')" :fill="path.color" />
+        <polygon v-if="path.filled" :points="path.points.map(point => point.join(',')).join(' ')" :fill="path.color"
+          :stroke="path.stroke ?? 'none'" :stroke-width="path.strokeWidth ?? 0" stroke-linejoin="round" />
         <polyline v-else :data-tone="path.tone" :points="path.points.map(point => point.join(',')).join(' ')" />
       </template>
+      <text v-for="(label, index) in plot.layout.labels" :key="'label-' + index" class="cell-no"
+        :x="label.x" :y="label.y" :font-size="label.size ?? 9" :fill="label.color ?? '#ffffff'"
+        text-anchor="middle" dominant-baseline="central">{{ label.text }}</text>
     </svg>
     <p v-if="!plot.marks.length && !plot.layout">当前输入没有可绘制的数据。</p>
     <ol class="plot-list"><li v-for="(mark, index) in rows" :key="index" class="plot-row">

@@ -13,18 +13,40 @@ const scenarioIndex = ref(0)
 const values = ref({ ...scenarios[0].values })
 const excluded = ref<string[]>([])
 const error = ref('')
-const run = computed(() => app.state.runs[0])
+const notice = ref('')
+const activeId = ref('')
+const run = computed(() => app.state.runs.find(row => row.id === activeId.value) ?? app.state.runs[0])
 function choose(index: number) {
   scenarioIndex.value = index
   values.value = { ...scenarios[index].values }
   error.value = ''
+  notice.value = ''
 }
 function toggle(id: string) {
   excluded.value = excluded.value.includes(id) ? excluded.value.filter(value => value !== id) : [...excluded.value, id]
 }
 function submit() {
   const selected = app.state.items.filter(item => !excluded.value.includes(item.id)).map(item => item.id)
-  error.value = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
+  const outcome = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
+  if (outcome.run) activeId.value = outcome.run.id
+  if (outcome.error) {
+    error.value = outcome.error
+    notice.value = ''
+    return
+  }
+  error.value = ''
+  notice.value = outcome.reused
+    ? '同批记录与参数完全一致，已沿用上次排样，未新增演算记录。'
+    : '演算已保存，墙位方案与尾数台账已生成，可到「展签交接」签发凭证。'
+}
+function retrySave() {
+  const retryError = workspace.retryPending()
+  if (!retryError) {
+    error.value = ''
+    notice.value = '已接回上次保存进度，排样与上次一致。'
+  } else {
+    error.value = retryError
+  }
 }
 </script>
 
@@ -39,12 +61,16 @@ function submit() {
             @change="values[field.key] = $event" />
         </div>
         <fieldset class="checklist"><legend>输入记录</legend>
-          <label v-for="item in app.state.items" :key="item.id"><input type="checkbox" :checked="!excluded.includes(item.id)" @change="toggle(item.id)" />{{ item.name }}</label>
+          <label v-for="item in app.state.items" :key="item.id"><input type="checkbox" :checked="!excluded.includes(item.id)" @change="toggle(item.id)" />{{ item.name }}<small class="check-group">{{ item.group }}</small></label>
         </fieldset>
-        <div class="actions"><AppButton primary type="submit" :disabled="app.state.role === 'reader'">{{ meta.action }}</AppButton>
+        <div class="actions"><AppButton primary type="submit" :disabled="app.state.role === 'reader'" data-testid="run-button">{{ meta.action }}</AppButton>
           <RouterLink v-if="run" class="app-link" to="/handoff">转到{{ meta.modules[3] }}</RouterLink>
         </div>
-        <p v-if="error" class="feedback" role="alert">{{ error }}</p>
+        <p v-if="notice" class="feedback info" role="status" data-testid="run-notice">{{ notice }}</p>
+        <p v-if="error" class="feedback" role="alert" data-testid="run-error">
+          {{ error }}
+          <AppButton v-if="app.pending" class="retry-inline" @click="retrySave">重试保存，接回上次进度</AppButton>
+        </p>
       </form>
       <ResultPanel v-if="run" :result="run.result" />
       <section v-else class="panel"><h2>等待演算</h2><p>{{ meta.method }}</p></section>

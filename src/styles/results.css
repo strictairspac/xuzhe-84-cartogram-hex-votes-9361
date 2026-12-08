@@ -36,3 +36,63 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+
+/* ===== 24 格六角展墙：单元连排与格号台账 ===== */
+.feedback.info { color: var(--good); }
+.retry-inline { min-height: 32px !important; margin-left: 10px; padding-inline: 12px !important; font-size: 12px !important; }
+.checklist label small.check-group { margin-left: auto; font-size: 11px; }
+
+.save-retry-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 12px max(28px, calc((100vw - 1320px) / 2));
+  background: color-mix(in oklch, var(--warn) 16%, var(--panel));
+  border-bottom: 1px solid var(--warn); font-size: 13px; color: var(--fg);
+}
+.save-retry-bar strong { color: var(--warn); margin-right: 6px; }
+
+.plot-diagram text.cell-no { fill: #fffaf0; font: 600 8.6px var(--code); pointer-events: none; }
+
+.wall-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.wall-plan-head h2 { margin: 0; }
+.wall-decision { font-size: 13.5px; line-height: 1.8; color: var(--fg); background: var(--bg); border-left: 3px solid var(--accent); padding: 11px 14px; margin: 0 0 16px; }
+
+.ruler-scroll { overflow-x: auto; margin-bottom: 14px; }
+.unit-ruler { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; min-width: 640px; }
+.unit-segment {
+  grid-row: 1; min-width: 0; display: grid; gap: 2px; align-content: center;
+  padding: 8px 9px; color: #fffaf0; border: 1px solid rgba(255, 250, 240, .35); border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); overflow: hidden;
+}
+.unit-segment strong { font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
+.unit-segment span { font: 600 10px/1.35 var(--code); opacity: .92; white-space: normal; overflow-wrap: anywhere; }
+.axis-no { grid-row: 2; text-align: center; font: 600 9.5px var(--code); color: var(--muted); padding-top: 2px; }
+
+.wall-table-scroll { margin-bottom: 14px; }
+.wall-table { min-width: 0; font-size: 12.5px; }
+.wall-table th, .wall-table td { padding: 9px 10px; white-space: normal; vertical-align: middle; }
+.wall-table thead th { font-size: 12px; line-height: 1.4; }
+.wall-table .mono { font-family: var(--code); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wall-table .unit-cell strong { display: block; font-size: 13.5px; white-space: nowrap; }
+.wall-table .unit-cell small { display: block; margin-top: 4px; font-size: 11px; line-height: 1.5; white-space: normal; }
+.wall-table .range-cell { font-weight: 600; color: var(--accent); }
+.wall-table .count-cell { font-weight: 700; text-align: center; }
+.cat-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.cat-dot { width: 12px; height: 12px; border-radius: 2px; display: inline-block; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.tail-note { color: var(--muted); font-size: 11.5px; line-height: 1.55; min-width: 150px; }
+
+.tail-ledger { border-top: 1px solid var(--line); padding-top: 12px; }
+.tail-ledger summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 4px 0; }
+.ledger-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.ledger-list li { display: grid; grid-template-columns: minmax(190px, 260px) 1fr; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); background: var(--bg); font-size: 12.5px; line-height: 1.6; }
+.ledger-list li strong { color: var(--fg); }
+.ledger-list li span { color: var(--muted); overflow-wrap: anywhere; }
+.ledger-list li[data-tone=good] { border-left: 3px solid var(--good); }
+.ledger-list li[data-tone=warn] { border-left: 3px solid var(--warn); }
+.ledger-list li[data-tone=neutral] { border-left: 3px solid var(--line); }
+
+@media (max-width: 720px) {
+  .save-retry-bar { padding-inline: 14px; }
+  .ledger-list li { grid-template-columns: 1fr; gap: 3px; }
+  .unit-segment { padding: 8px 9px; }
+  .unit-segment span { font-size: 10.5px; }
+}

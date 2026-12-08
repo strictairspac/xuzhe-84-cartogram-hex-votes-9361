@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import type { Role } from './core/types'
 import { meta, roles, routes } from './core/workspace'
 import { useWorkspace, workspace } from './store'
+import SaveRetryBar from './components/SaveRetryBar.vue'
 
 const app = useWorkspace()
 const error = ref('')
@@ -20,6 +21,7 @@ function updateRole(event: Event) {
         <option v-for="item in roles" :key="item.value" :value="item.value">{{ item.label }}</option>
       </select></label>
     </header>
+    <SaveRetryBar />
     <p v-if="error" class="feedback" role="alert">{{ error }}</p>
     <RouterView />
   </div>

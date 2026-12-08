@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "切到主展墙预设参数 36/1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "36 格方案总和=36 且六类均显格",
+      "ok": true,
+      "detail": "旧物修补=15,线画练习=6,纸绳绕结=1,手绘地卡=10,展签刻字=3,走廊拼贴=1"
+    },
+    {
+      "name": "36 格 headline 配平",
+      "ok": true,
+      "detail": "蜂窝格已配平"
+    },
+    {
+      "name": "8 格 min2 触发保底不足提示",
+      "ok": true,
+      "detail": "格数不足以保底"
+    },
+    {
+      "name": "不足时保留 LR 原始分配且总和=8",
+      "ok": true,
+      "detail": "旧物修补=3,线画练习=2,纸绳绕结=0,手绘地卡=2,展签刻字=1,走廊拼贴=0"
+    },
+    {
+      "name": "12 格严格比例总和=12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "12 格 min0 下小类可能消失且页面如实提示",
+      "ok": true,
+      "detail": "headline=1 个有参与记录的类目未显格; zero=[纸绳绕结]"
+    },
+    {
+      "name": "切换参数后产生新排样快照（历史多份）",
+      "ok": true,
+      "detail": "runs=4"
+    },
+    {
+      "name": "访客不能运行演算（按钮禁用）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "访客在类目人次页无新增入口",
+      "ok": true,
+      "detail": "add buttons=0"
+    },
+    {
+      "name": "访客不能签发/导出",
+      "ok": true,
+      "detail": "sign=true export=true"
+    },
+    {
+      "name": "全过程无未捕获页面错误",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}
